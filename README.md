@@ -33,6 +33,42 @@ This project uses the latest Next.js App Router architecture with:
 1. Create a Firebase project at [Firebase Console](https://console.firebase.google.com)
 2. Enable Authentication, Firestore Database, and Storage
 
+### Web App Setup (Project Overview -> Add App)
+
+1. In Firebase Console, open your project `Project Overview`.
+2. Click `Add app` and choose `Web` (`</>`).
+3. Register the app and copy the Firebase web config values.
+4. In this project, create your local env file:
+
+```bash
+cp env.example .env.local
+```
+
+5. Paste the Firebase config values into `.env.local` with this mapping:
+
+- `apiKey` -> `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `projectId` -> `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `messagingSenderId` -> `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+- `appId` -> `NEXT_PUBLIC_FIREBASE_APP_ID`
+
+`authDomain` and `storageBucket` are derived from `NEXT_PUBLIC_FIREBASE_PROJECT_ID` in `firebase/client.ts`, so you do not need separate env vars for those.
+
+### Server Setup (Project Overview -> Service Accounts)
+
+1. In Firebase Console, open your project `Project Overview`.
+2. Click the gear icon -> `Project settings`.
+3. Open the `Service accounts` tab.
+4. Click `Generate new private key` and download the JSON file.
+5. Copy values from that JSON into `.env.local` with this mapping:
+
+- `project_id` -> `FIREBASE_PROJECT_ID`
+- `private_key_id` -> `FIREBASE_PRIVATE_KEY_ID`
+- `private_key` -> `FIREBASE_PRIVATE_KEY`
+- `client_email` -> `FIREBASE_CLIENT_EMAIL`
+- `client_id` -> `FIREBASE_CLIENT_ID`
+
+`FIREBASE_PRIVATE_KEY` should stay quoted and preserve escaped newlines (`\n`) inside `.env.local`.
+
 ### Firebase Configuration
 
 This project has a `firebase` folder located at the root of the repository.
